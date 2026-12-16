@@ -4,17 +4,31 @@
  * Priority: 1) Local file  2) Unsplash by name keyword  3) Unsplash by category  4) Pool fallback
  */
 function getDishImage($dish, $index = 0) {
-    // 1. Local image first
+    // 1. A saved dish photo takes priority. Keep paths inside assets/images.
     if (!empty($dish['image'])) {
-        $local = '../assets/images/' . $dish['image'];
-        if (file_exists($local)) return $local;
+        $stored = trim(str_replace('\\\\', '/', (string)$dish['image']));
+        if (filter_var($stored, FILTER_VALIDATE_URL) && stripos($stored, 'https://') === 0) {
+            return $stored;
+        }
+
+        $imageRoot = realpath(__DIR__ . '/../assets/images');
+        $relative  = ltrim($stored, '/');
+        if ($imageRoot && $relative !== '' && strpos($relative, '..') === false) {
+            $candidate = realpath($imageRoot . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relative));
+            if ($candidate && is_file($candidate) && strpos($candidate, $imageRoot . DIRECTORY_SEPARATOR) === 0) {
+                return '../assets/images/' . str_replace(DIRECTORY_SEPARATOR, '/', $relative);
+            }
+        }
     }
 
     $name = strtolower($dish['name'] ?? '');
     $cat  = strtolower($dish['category'] ?? '');
 
-    // 2. Real Unsplash photos by dish name keyword
+    // 2. Real food photos by dish name. Prefer the restaurant's own uploads for matching items.
     $byName = [
+        'pizza'    => '../assets/images/dish2.webp',
+        'burger'   => '../assets/images/dish.webp',
+        'sandwich' => '../assets/images/dish.webp',
         'karahi'  => 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&q=80',
         'biryani' => 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80',
         'tikka'   => 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=80',
@@ -51,7 +65,7 @@ function getDishImage($dish, $index = 0) {
         if (strpos($name, $kw) !== false) return $url;
     }
 
-    // 3. Category fallbacks
+    // 3. Category fallbacks (used when the dish name is not specific enough)
     $byCat = [
         'biryani'    => 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80',
         'bbq'        => 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600&q=80',
@@ -70,7 +84,7 @@ function getDishImage($dish, $index = 0) {
         if (strpos($cat, $kw) !== false) return $url;
     }
 
-    // 4. Rotating pool
+    // 4. Rotating photo pool for unclassified menu items
     $pool = [
         'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&q=80',
         'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80',
