@@ -1,73 +1,7 @@
 <?php
 session_start();
 include 'db.php';
-// getDishImg — embedded directly (no helpers.php needed)
-function getDishImg($dish, $idx = 0) {
-    if (!empty($dish['image'])) {
-        $local = '../assets/images/' . $dish['image'];
-        if (file_exists($local)) return $local;
-    }
-    $name = strtolower($dish['name'] ?? '');
-    $cat  = strtolower($dish['category'] ?? '');
-    $byName = [
-        'karahi'=>'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500&q=80',
-        'biryani'=>'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500&q=80',
-        'tikka'=>'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=500&q=80',
-        'kabab'=>'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500&q=80',
-        'kebab'=>'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500&q=80',
-        'seekh'=>'https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80',
-        'chapli'=>'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=500&q=80',
-        'fish'=>'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80',
-        'machi'=>'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80',
-        'dal'=>'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500&q=80',
-        'daal'=>'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500&q=80',
-        'naan'=>'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=500&q=80',
-        'roti'=>'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=500&q=80',
-        'paratha'=>'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=500&q=80',
-        'lassi'=>'https://images.unsplash.com/photo-1605761366416-df0fbf7ab33a?w=500&q=80',
-        'gulab'=>'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500&q=80',
-        'halwa'=>'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500&q=80',
-        'kheer'=>'https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=500&q=80',
-        'platter'=>'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=80',
-        'chicken'=>'https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=500&q=80',
-        'mutton'=>'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=500&q=80',
-        'beef'=>'https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80',
-        'rice'=>'https://images.unsplash.com/photo-1516714435131-44d6b64dc6a2?w=500&q=80',
-        'chawal'=>'https://images.unsplash.com/photo-1516714435131-44d6b64dc6a2?w=500&q=80',
-        'mango'=>'https://images.unsplash.com/photo-1605761366416-df0fbf7ab33a?w=500&q=80',
-        'juice'=>'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=500&q=80',
-        'soup'=>'https://images.unsplash.com/photo-1547592180-85f173990554?w=500&q=80',
-        'salad'=>'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80',
-    ];
-    foreach ($byName as $k => $v) { if (strpos($name,$k)!==false) return $v; }
-    $byCat = [
-        'biryani'=>'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500&q=80',
-        'bbq'=>'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=500&q=80',
-        'grill'=>'https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80',
-        'dessert'=>'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500&q=80',
-        'drink'=>'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500&q=80',
-        'beverage'=>'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500&q=80',
-        'bread'=>'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=500&q=80',
-        'vegetarian'=>'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80',
-        'seafood'=>'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80',
-        'main'=>'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500&q=80',
-        'platter'=>'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=80',
-    ];
-    foreach ($byCat as $k => $v) { if (strpos($cat,$k)!==false) return $v; }
-    $pool = [
-        'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500&q=80',
-        'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500&q=80',
-        'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=80',
-        'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500&q=80',
-        'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80',
-        'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500&q=80',
-        'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=500&q=80',
-        'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500&q=80',
-    ];
-    return $pool[$idx % count($pool)];
-}
-
-
+require_once __DIR__ . '/helpers.php';
 
 // TOKEN CHECK — has token = can order
 $has_token       = false;
@@ -143,12 +77,12 @@ $total_items = array_sum(array_map('count', $by_cat));
     </div>
     <div class="menu-grid">
       <?php foreach ($items as $i => $d):
-        $img   = getDishImg($d, $i);
+        $img   = getDishImage($d, $i);
         $avail = ($d['available'] ?? 1) == 1;
       ?>
       <div class="menu-card reveal <?= !$avail ? 'soldout' : '' ?>">
         <div class="mc-img">
-          <img src="<?= $img ?>" alt="<?= htmlspecialchars($d['name']) ?>" loading="lazy">
+          <img src="<?= htmlspecialchars($img, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($d['name'], ENT_QUOTES, 'UTF-8') ?>" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='../assets/images/dish2.webp';}else{this.onerror=null;this.src='../assets/images/dish.webp';}">
           <?php if (!$avail): ?><div class="mc-sold-badge">Sold Out</div><?php endif; ?>
         </div>
         <div class="mc-body">
@@ -158,7 +92,7 @@ $total_items = array_sum(array_map('count', $by_cat));
             <span class="mc-price">Rs. <?= number_format($d['price'], 0) ?></span>
             <?php if ($avail): ?>
             <button class="mc-add"
-              onclick="addToCart(<?= $d['id'] ?>,'<?= addslashes($d['name']) ?>',<?= $d['price'] ?>,'<?= $img ?>')"
+              onclick='addToCart(<?= (int)$d['id'] ?>, <?= json_encode($d['name'], JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_HEX_TAG) ?>, <?= json_encode((float)$d['price']) ?>, <?= json_encode($img, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_HEX_TAG) ?>)'
               title="Add to cart">+</button>
             <?php else: ?>
             <button class="mc-add" disabled>✕</button>
@@ -178,7 +112,7 @@ else:
     <div class="menu-grid">
     <?php for($i=1;$i<count($grp);$i++): $d=$grp[$i]; ?>
       <div class="menu-card reveal">
-        <div class="mc-img"><img src="<?= $d[2] ?>" alt="<?= $d[0] ?>" loading="lazy"></div>
+        <div class="mc-img"><img src="<?= htmlspecialchars($d[2], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($d[0], ENT_QUOTES, 'UTF-8') ?>" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='../assets/images/dish2.webp';}else{this.onerror=null;this.src='../assets/images/dish.webp';}"></div>
         <div class="mc-body"><h3><?= $d[0] ?></h3>
           <div class="mc-foot"><span class="mc-price">Rs. <?= number_format($d[1],0) ?></span>
           <button class="mc-add" onclick="addToCart('<?= $i ?>','<?= $d[0] ?>',<?= $d[1] ?>,'<?= $d[2] ?>')">+</button></div>
