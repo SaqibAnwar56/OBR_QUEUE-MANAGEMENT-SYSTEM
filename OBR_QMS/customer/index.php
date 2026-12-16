@@ -69,7 +69,7 @@ $marq2 = array_merge($marq, $marq); // double for seamless scroll
   <div class="hero-slides">
     <div class="hero-slide active"   style="background-image:url('../assets/images/outside.webp')"></div>
     <div class="hero-slide"          style="background-image:url('../assets/images/view.webp')"></div>
-    <div class="hero-slide"          style="background-image:url('../assets/images/night.jpg')"></div>
+    <div class="hero-slide"          style="background-image:url('../assets/images/dish2.webp')"></div>
   </div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
@@ -203,9 +203,9 @@ $marq2 = array_merge($marq, $marq); // double for seamless scroll
       <div class="gal-lbl">Our Menu</div>
     </div>
     <div class="gal-item reveal">
-      <img src="../assets/images/night.jpg" alt="Night View" loading="lazy"
+      <img src="../assets/images/dish2.webp" alt="Chef Special Dish" loading="lazy"
            onerror="this.src='https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80'">
-      <div class="gal-lbl">Night Ambience</div>
+      <div class="gal-lbl">Chef Special</div>
     </div>
   </div>
 </section>
