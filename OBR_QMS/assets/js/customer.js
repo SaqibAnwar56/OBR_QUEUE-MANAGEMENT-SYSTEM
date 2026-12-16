@@ -221,7 +221,7 @@ function renderCart() {
     keys.forEach(function (sid) {
       var c = cart[sid];
       html += '<div class="cart-item">';
-      html += '  <div class="cart-item-img"><img src="' + escapeHtml(c.img) + '" alt="' + escapeHtml(c.name) + '" onerror="if(!this.dataset.fallback){this.dataset.fallback=\\'1\\';this.src=\\'../assets/images/dish2.webp\\';}else{this.onerror=null;this.src=\\'../assets/images/dish.webp\\';}"></div>';
+      html += '  <div class="cart-item-img"><img src="' + escapeHtml(c.img) + '" alt="' + escapeHtml(c.name) + '" onerror="this.onerror=null;this.src=&quot;../assets/images/dish2.webp&quot;"></div>';
       html += '  <div class="cart-item-info">';
       html += '    <h4>' + escapeHtml(c.name) + '</h4>';
       html += '    <p class="ci-price">Rs. ' + Math.round(c.price * c.qty).toLocaleString() + '</p>';
