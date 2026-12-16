@@ -23,7 +23,7 @@ $recent_notifs   = $conn->query("SELECT * FROM notifications ORDER BY created_at
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Admin Dashboard | Premium OBR</title>
-<link href="https://googleapis.com" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* ─── PREMIUM VARIABLES ─── */
 :root {
@@ -185,6 +185,38 @@ body {
     margin-left: auto;
 }
 
+
+/* Responsive admin layout */
+@media (max-width: 1100px) {
+  .sidebar { width: 240px; padding: 2rem 1rem; }
+  .main { margin-left: 240px; padding: 2.5rem; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  body { display: block; }
+  .sidebar {
+    position: relative; width: auto; height: auto; padding: 1.25rem 1rem;
+    border-right: 0; border-bottom: 1px solid var(--border);
+  }
+  .brand { margin-bottom: 1rem; font-size: 1.6rem; }
+  .nav-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+  .nav-menu a { margin-bottom: 0; padding: .75rem .8rem; font-size: .65rem; letter-spacing: .04em; }
+  .nav-menu a.logout { margin-top: 0; }
+  .main { margin-left: 0; padding: 1.5rem 1rem; }
+  .page-title { font-size: 2.3rem; margin-bottom: 1.5rem; }
+  .stats-grid { gap: .8rem; margin-bottom: 1.2rem; }
+  .stat-card { padding: 1.2rem; }
+  .stat-card h3 { font-size: 2rem; overflow-wrap: anywhere; }
+  .overview-panel { padding: 1.3rem .8rem; gap: .8rem; flex-wrap: wrap; margin-bottom: 1.3rem; }
+  .ov-num { font-size: 2rem; }
+  .two-col { gap: 1rem; }
+}
+@media (max-width: 420px) {
+  .nav-menu a { font-size: .6rem; padding: .7rem .55rem; }
+  .stat-card p { font-size: .58rem; letter-spacing: 1px; }
+  .stat-card h3 { font-size: 1.7rem; }
+}
 </style>
 </head>
 <body>
