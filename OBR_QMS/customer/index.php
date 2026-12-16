@@ -1,17 +1,7 @@
 <?php
 session_start();
 include 'db.php';
-// getDishImg embedded directly
-function getDishImg($dish, $idx = 0) {
-    if (!empty($dish['image'])) { $local = '../assets/images/' . $dish['image']; if (file_exists($local)) return $local; }
-    $name = strtolower($dish['name'] ?? ''); $cat = strtolower($dish['category'] ?? '');
-    $byName = ['karahi'=>'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500&q=80','biryani'=>'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500&q=80','tikka'=>'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=500&q=80','kabab'=>'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500&q=80','kebab'=>'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500&q=80','seekh'=>'https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80','chapli'=>'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=500&q=80','fish'=>'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80','machi'=>'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80','dal'=>'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500&q=80','naan'=>'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=500&q=80','roti'=>'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=500&q=80','paratha'=>'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=500&q=80','lassi'=>'https://images.unsplash.com/photo-1605761366416-df0fbf7ab33a?w=500&q=80','gulab'=>'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500&q=80','halwa'=>'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500&q=80','kheer'=>'https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=500&q=80','platter'=>'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=80','chicken'=>'https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=500&q=80','mutton'=>'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=500&q=80','beef'=>'https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80','rice'=>'https://images.unsplash.com/photo-1516714435131-44d6b64dc6a2?w=500&q=80','mango'=>'https://images.unsplash.com/photo-1605761366416-df0fbf7ab33a?w=500&q=80','juice'=>'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=500&q=80','soup'=>'https://images.unsplash.com/photo-1547592180-85f173990554?w=500&q=80','salad'=>'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80','handi'=>'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500&q=80','nihari'=>'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=500&q=80','haleem'=>'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500&q=80','pulao'=>'https://images.unsplash.com/photo-1516714435131-44d6b64dc6a2?w=500&q=80','korma'=>'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=500&q=80','paneer'=>'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80','fry'=>'https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=500&q=80','boti'=>'https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80'];
-    foreach ($byName as $k => $v) { if (strpos($name,$k)!==false) return $v; }
-    $byCat = ['biryani'=>'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500&q=80','bbq'=>'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=500&q=80','grill'=>'https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80','dessert'=>'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500&q=80','drink'=>'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500&q=80','beverage'=>'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500&q=80','bread'=>'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=500&q=80','vegetarian'=>'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80','seafood'=>'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80','main'=>'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500&q=80','platter'=>'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=80'];
-    foreach ($byCat as $k => $v) { if (strpos($cat,$k)!==false) return $v; }
-    $pool = ['https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500&q=80','https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500&q=80','https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=80','https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500&q=80','https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80','https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500&q=80','https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=500&q=80','https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500&q=80'];
-    return $pool[$idx % count($pool)];
-}
+require_once __DIR__ . '/helpers.php';
 
 // ── Live stats from queue table (admin's same data) ──────────
 $waiting = (int)$conn->query("SELECT COUNT(*) as c FROM queue WHERE status='waiting'")->fetch_assoc()['c'];
@@ -129,10 +119,10 @@ $marq2 = array_merge($marq, $marq); // double for seamless scroll
     <p class="center reveal" style="color:var(--text-s);font-weight:300;margin-bottom:0">Crafted fresh daily by our expert chefs using finest local ingredients</p>
     <div class="dishes-grid">
     <?php if(!empty($dishes)):
-      foreach($dishes as $i=>$d): $img=getDishImg($d,$i); ?>
+      foreach($dishes as $i=>$d): $img=getDishImage($d,$i); ?>
       <div class="dish-card reveal">
         <div class="dish-img-wrap">
-          <img src="<?= $img ?>" alt="<?= htmlspecialchars($d['name']) ?>" loading="lazy">
+          <img src="<?= htmlspecialchars($img, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($d['name'], ENT_QUOTES, 'UTF-8') ?>" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='../assets/images/dish2.webp';}else{this.onerror=null;this.src='../assets/images/dish.webp';}">
           <span class="dish-cat"><?= htmlspecialchars($d['category']??'Special') ?></span>
         </div>
         <div class="dish-body">
@@ -156,7 +146,7 @@ $marq2 = array_merge($marq, $marq); // double for seamless scroll
       ];
       foreach($demo as $d): ?>
       <div class="dish-card reveal">
-        <div class="dish-img-wrap"><img src="<?= $d[4] ?>" alt="<?= $d[0] ?>" loading="lazy"><span class="dish-cat"><?= $d[3] ?></span></div>
+        <div class="dish-img-wrap"><img src="<?= htmlspecialchars($d[4], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($d[0], ENT_QUOTES, 'UTF-8') ?>" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='../assets/images/dish2.webp';}else{this.onerror=null;this.src='../assets/images/dish.webp';}"><span class="dish-cat"><?= $d[3] ?></span></div>
         <div class="dish-body"><h3><?= $d[0] ?></h3><p><?= $d[1] ?></p><div class="dish-foot"><span class="dish-price">Rs. <?= number_format($d[2],0) ?></span><span class="dish-avail yes">Available</span></div></div>
       </div>
       <?php endforeach; endif; ?>
