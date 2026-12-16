@@ -2,16 +2,8 @@
 session_start();
 
 // 1. DATABASE CONNECTION
-$host = "localhost";
-$user = "root";
-$pass = "";
-$dbname = "obr_qms";
-
-$conn = new mysqli($host, $user, $pass, $dbname);
-
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+// Keep login and the rest of the admin area on one shared configuration.
+require_once __DIR__ . '/db.php';
 
 // 2. LOGOUT LOGIC
 if (isset($_GET['logout'])) {
@@ -59,7 +51,7 @@ $conn->close();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Secure Access | Premium Admin</title>
     <!-- Premium Fonts -->
-    <link href="https://googleapis.com" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     
     <style>
         :root {
