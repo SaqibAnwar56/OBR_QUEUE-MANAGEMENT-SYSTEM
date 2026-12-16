@@ -6,7 +6,7 @@
 function getDishImage($dish, $index = 0) {
     // 1. A saved dish photo takes priority. Keep paths inside assets/images.
     if (!empty($dish['image'])) {
-        $stored = trim(str_replace('\\\\', '/', (string)$dish['image']));
+        $stored = trim(str_replace('\\', '/', (string)$dish['image']));
         if (filter_var($stored, FILTER_VALIDATE_URL) && stripos($stored, 'https://') === 0) {
             return $stored;
         }
